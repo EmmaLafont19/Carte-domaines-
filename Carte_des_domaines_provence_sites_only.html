@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang='fr'>
+<head>
+<meta charset='utf-8'/>
+<meta name='viewport' content='width=device-width,initial-scale=1'/>
+<title>Carte — Domaines autour d'Aix-en-Provence (sites officiels)</title>
+<link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'/>
+<style>html,body,#map{height:100%;margin:0;padding:0} .legend{background:#fff;padding:8px;border-radius:6px;box-shadow:0 0 10px rgba(0,0,0,.15)} .popup-link{display:block;margin-top:6px}</style>
+</head>
+<body>
+<div id='map'></div>
+<script src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'></script>
+<script>
+const aix = {lat:43.52655, lon:5.44547};
+const domaines = [{"name": "Domaine du Rayol", "lat": 43.163416, "lon": 6.474323, "address": "Avenue Jacques Chirac, 83820 Rayol-Canadel-sur-Mer", "estTime": "~1 h 35", "source": "https://www.domainedurayol.org/"}, {"name": "Ch\u00e2teau Val Joanis", "lat": 43.71157588, "lon": 5.46813643, "address": "2404 Route de Villelaure, 84120 Pertuis", "estTime": "~25 min", "source": "https://en.val-joanis.com/"}, {"name": "Ch\u00e2teau Paradis", "lat": 43.62933295, "lon": 5.47985, "address": "2900 Chemin du Pommier, 13610 Le Puy-Sainte-R\u00e9parade", "estTime": "~25 min", "source": "https://chateauparadis.com/"}, {"name": "Domaine de la Brillane", "lat": 43.598333, "lon": 5.456667, "address": "195 Route de Couteron, 13100 Aix-en-Provence", "estTime": "~15 min", "source": "https://www.labrillane.com/"}, {"name": "Ch\u00e2teau L'Escarelle", "lat": 43.3899152, "lon": 5.9802881, "address": "Route de la Roquebrussanne, 83170 La Celle", "estTime": "~1 h 20", "source": "https://www.escarelle.fr/"}, {"name": "Ch\u00e2teau Pesqui\u00e9", "lat": 44.074622, "lon": 5.18868, "address": "1365 Bis Route de Flassan, 84570 Mormoiron", "estTime": "~1 h 10", "source": "https://chateaupesquie.com/"}, {"name": "Ch\u00e2teau de Bellet", "lat": 43.74869, "lon": 7.209972, "address": "Bellet, Nice", "estTime": "~1 h 50", "source": "https://www.chateaudebellet.com/"}, {"name": "Ch\u00e2teau d'Estoublon", "lat": 43.728742, "lon": 4.738359, "address": "Route de Maussane, 13990 Fontvieille", "estTime": "~1 h 15", "source": "https://www.estoublon.com/"}, {"name": "Domaine Bertaud-Belieu", "lat": 43.25455, "lon": 6.59569, "address": "635 RD61, 83580 Gassin (Saint-Tropez)", "estTime": "~1 h 50", "source": "https://www.bertaudbelieu.fr/"}, {"name": "Ch\u00e2teau Romanin", "lat": 43.76262, "lon": 4.89615, "address": "Route de Cavaillon, 13210 Saint-R\u00e9my-de-Provence", "estTime": "~55 min", "source": "https://www.chateauromanin.com/"}, {"name": "Ch\u00e2teau de Sannes", "lat": 43.748179, "lon": 5.48732, "address": "1580 D37, 84240 Sannes", "estTime": "~35 min", "source": "https://www.chateaudesannes.com/"}];
+const map = L.map('map').setView([aix.lat, aix.lon], 8);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+L.marker([aix.lat, aix.lon]).addTo(map).bindPopup('<b>Point de départ</b><br>Place de la Rotonde, Aix-en-Provence');
+
+domaines.forEach(d=>{
+  const popup = `<b>${d.name}</b><br>${d.address}<br><i>Temps estimé:</i> <b>${d.estTime}</b><br><a class="popup-link" href="${d.source}" target="_blank" rel="noreferrer">Visiter le site officiel</a>`;
+  L.marker([d.lat, d.lon]).addTo(map).bindPopup(popup);
+  L.polyline([[aix.lat,aix.lon],[d.lat,d.lon]], {weight:2, opacity:0.6}).addTo(map);
+});
+
+const legend = L.control({position:'topright'});
+legend.onAdd = function(map){ const div = L.DomUtil.create('div','legend'); div.innerHTML = '<strong>Carte des domaines</strong><br>Clique sur un marqueur pour voir le site officiel.<br><br>Temps estimés depuis Place de la Rotonde, Aix-en-Provence.'; return div; };
+legend.addTo(map);
+</script>
+</body>
+</html>
